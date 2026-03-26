@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: o2c-graph-backend
+    env: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: PORT
+        value: 3001
+
+  - type: web
+    name: o2c-graph-frontend
+    env: node
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    startCommand: npx serve -s build -l 3000
+    envVars:
+      - key: REACT_APP_API_URL
+        fromService:
+          name: o2c-graph-backend
+          type: web
+          property: host
